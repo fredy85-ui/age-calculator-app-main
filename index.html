@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@1,400;0,700;1,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+  <title>Frontend Mentor | Age calculator app</title>
+
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+</head>
+<body>
+  <main class="box">
+    <form class="calculator" novalidate >
+          <div class="calculator__inputs-box">
+            <label class="calculator__label" for="day">DAY</label>
+            <input class="calculator__input" type="text" name="day" id="day" placeholder="DD"
+            required
+            inputmode="numeric"
+            aria-describedby="error-date error-empty error-valid"
+            >
+            <span class="error-date desactivar-error">Must be a valid date</span>
+            <span class="error-empty desactivar-error">This field is required</span>
+            <span class="error-valid desactivar-error">Must be a valid day</span>
+          </div>
+          <div class="calculator__inputs-box">
+            <label class="calculator__label" for="month">MONTH</label>
+            <input class="calculator__input" type="text" name="month" id="month" placeholder="MM"
+            required
+            inputmode="numeric"
+            aria-describedby="error-empty error-valid">
+            <span class="error-empty desactivar-error">This field is required</span>
+            <span class="error-valid desactivar-error">Must be a valid month</span>
+          </div>
+          <div class="calculator__inputs-box">
+            <label class="calculator__label" for="year">YEAR</label>
+            <input class="calculator__input" type="text" name="year" id="year" placeholder="YYYY"
+            required
+            inputmode="numeric"
+            aria-describedby="error-empty error-valid">
+            <span class="error-empty desactivar-error">This field is required</span>
+            <span class="error-valid desactivar-error">Must be a valid year</span>
+          </div>
+          <button class="button" type="submit">
+            <svg xmlns="http://www.w3.org/2000/svg" width="46" height="44" viewBox="0 0 46 44"><g fill="none" stroke="#FFF" stroke-width="2"><path d="M1 22.019C8.333 21.686 23 25.616 23 44M23 44V0M45 22.019C37.667 21.686 23 25.616 23 44"/></g></svg>
+          </button>
+    </form>
+    <section class="result">
+      <p class="result__year result__info">
+        <span class="result__year--age">--</span>years
+      </p>
+      <p class="result__month result__info">
+        <span class="result__month--age">--</span>months
+      </p>
+      <p class="result__day result__info">
+        <span class="result__day--age">--</span>days
+      </p>
+    </section>
+  </main>
+</body>
+</html>

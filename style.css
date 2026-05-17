@@ -1,0 +1,209 @@
+/* ============================================================
+   CSS CUSTOM PROPERTIES — ROOT VARIABLES
+   ============================================================ */
+   :root {
+
+    /* ----------------------------------------------------------
+       COLORS — PRIMARY
+       ---------------------------------------------------------- */
+    --color-purple-500: hsl(259, 100%, 65%);  /* primary purple */
+    --color-red-400:    hsl(0,   100%, 67%);  /* error / alert  */
+  
+    /* ----------------------------------------------------------
+       COLORS — NEUTRAL
+       ---------------------------------------------------------- */
+    --color-white:      hsl(0,   100%, 100%); /* white          */
+    --color-grey-100:   hsl(0,   0%,   94%);  /* lighter grey   */
+    --color-grey-200:   hsl(0,   0%,   86%);  /* light grey     */
+    --color-grey-500:   hsl(0,   1%,   44%);  /* medium grey    */
+    --color-black:      hsl(0,   0%,   0%);   /* black          */
+  
+    /* ----------------------------------------------------------
+       TYPOGRAPHY — FONT FAMILY
+       ---------------------------------------------------------- */
+    --ff-base: 'Poppins', sans-serif;
+  
+    /* ----------------------------------------------------------
+       TYPOGRAPHY — FONT WEIGHTS
+       ---------------------------------------------------------- */
+    --fw-regular:     400;  /* italic */
+    --fw-bold:        700;
+    --fw-extrabold:   800;  /* italic */
+  
+    /* ----------------------------------------------------------
+       TYPOGRAPHY — FONT SIZES
+       Base: 32px inputs → 2rem sobre base 16px del navegador
+       ---------------------------------------------------------- */
+    --fs-12: 0.75rem;    /*  12px */
+    --fs-14: 0.875rem;   /*  14px */
+    --fs-16: 1rem;       /*  16px */
+    --fs-18: 1.125rem;   /*  18px */
+    --fs-20: 1.25rem;    /*  20px */
+    --fs-24: 1.5rem;     /*  24px */
+    --fs-28: 1.75rem;    /*  28px */
+    --fs-32: 2rem;       /*  32px — base inputs */
+    --fs-36: 2.25rem;    /*  36px */
+    --fs-40: 2.5rem;     /*  40px */
+    --fs-48: 3rem;       /*  48px */
+  
+    /* ----------------------------------------------------------
+       SPACING
+       Base: 4px = 0.25rem
+       ---------------------------------------------------------- */
+    --s-4:   0.25rem;    /*   4px */
+    --s-8:   0.5rem;     /*   8px */
+    --s-12:  0.75rem;    /*  12px */
+    --s-16:  1rem;       /*  16px */
+    --s-20:  1.25rem;    /*  20px */
+    --s-24:  1.5rem;     /*  24px */
+    --s-28:  1.75rem;    /*  28px */
+    --s-32:  2rem;       /*  32px */
+    --s-40:  2.5rem;     /*  40px */
+    --s-48:  3rem;       /*  48px */
+    --s-56:  3.5rem;     /*  56px */
+    --s-64:  4rem;       /*  64px */
+    --s-80:  5rem;       /*  80px */
+    --s-96:  6rem;       /*  96px */
+  
+    /* ----------------------------------------------------------
+       BORDER RADIUS
+       ---------------------------------------------------------- */
+    --radius-sm:   0.25rem;
+    --radius-md:   0.5rem;
+    --radius-lg:   0.75rem;
+    --radius-xl:   1rem;
+    --radius-full: 9999px;
+
+
+    --button-h:3.5rem;
+    --button-w:3rem;
+    --input-h:clamp(2.5rem, 2.14rem + 1.52vw, 3rem);
+    --input-w:clamp(4rem, 3.29rem + 3.05vw, 5rem);
+  
+  }
+
+*,
+*::after,
+*::before{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    font-family: var(--ff-base);
+    background-color: var(--color-grey-100);
+}
+
+.box{
+    display: grid;
+    grid-template-rows:  auto 1fr;
+    padding-inline: var(--s-16);
+    padding-block-start: var(--s-16);
+    padding-block-end: var(--s-32);
+    gap: var(--s-48);
+    width: 70%;
+    max-width: 25rem;
+    background-color: var(--color-white);
+    border-radius:var(--s-32) var(--s-32) var(--s-64) var(--s-32) ;
+}
+
+.calculator{
+    display: flex;
+    padding-block-start: var(--s-16);
+    padding-block-end: var(--s-32);
+    gap: var(--s-16);
+    position: relative;    
+    border-bottom: 1px solid var(--color-grey-500);
+    justify-content: center;
+}
+
+.calculator__inputs-box{
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-8);
+    
+}
+.calculator__label{
+    color: var(--color-grey-500);
+    font-size: var(--fs-12);
+    
+}
+.calculator__input{
+    padding: var(--s-8);
+    width: var(--input-w);
+    height: var(--input-h);
+    font-size: var(--fs-18);
+    font-weight: var(--fw-bold);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-grey-200);
+
+}
+
+.button{
+    height: var(--button-h);
+    width: var(--button-w);
+    border-radius: 50%;
+    background-color: var(--color-purple-500);
+    border: none;
+    position: absolute;
+    bottom: 0;
+    right: 50%;
+    transform: translate(50% ,50%);
+    svg{
+        object-fit: cover;
+        height: 50%;
+        width: 50%;
+    }
+}
+
+.result{
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+
+}
+
+.result__info{
+    font-style:italic;
+    font-weight: var(--fw-bold);
+    font-size: clamp(2.5rem, 2.06rem + 1.88vw, 3.75rem);
+    display: flex;
+    gap: var(--s-4);
+    color: var(--color-black);
+    span{
+        color: var(--color-purple-500);
+        font-weight: var(--fw-extrabold);
+    }
+}
+
+/*errores*/
+.error-date , .error-empty , .error-valid{
+    color: var(--color-red-400);
+    font-size: clamp(0.375rem, 0.33rem + 0.19vw, 0.5rem);
+}
+.error-label{
+    color: var(--color-red-400);
+}
+
+.error-input{
+    border: 1px solid var(--color-red-400);
+}
+
+.desactivar-error{
+    display: none;
+}
+
+@media (min-width:900px) {
+    .calculator{
+        justify-content: flex-start ;
+    }
+    
+    .button{
+        right: 0;
+        transform: translate(0 ,50%);
+    }
+}
